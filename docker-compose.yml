@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: trabalhoavaliativo-db-1
+    environment:
+      - POSTGRES_USER=agendamax_user
+      - POSTGRES_PASSWORD=precisoDe9Pontos
+      - POSTGRES_DB=agendamax
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agendamax_user -d agendamax"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql://agendamax_user:precisoDe9Pontos@db:5432/agendamax
+      - SECRET_KEY=9b1d56213891a27e3612d480e6c52a38b191c953a81289de67b4010a
+
+volumes:
+  postgres_data:

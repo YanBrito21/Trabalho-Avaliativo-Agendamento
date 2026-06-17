@@ -1,0 +1,1 @@
+from app.models.models import Base, Cliente, Profissional, Servico, Agendamento

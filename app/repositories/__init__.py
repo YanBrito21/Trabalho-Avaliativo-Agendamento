@@ -1,0 +1,1 @@
+from app.repositories.repository import ClienteRepository, ProfissionalRepository, ServicoRepository, AgendamentoRepository

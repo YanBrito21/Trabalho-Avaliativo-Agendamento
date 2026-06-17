@@ -1,0 +1,25 @@
+# Cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Banco de Dados Local e de Teste (Isolamento)
+*.db
+*.sqlite3
+test_db.db
+
+# Ambientes virtuais (caso use localmente)
+venv/
+.venv/
+env/
+
+# Arquivos do Editor / Sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docker logs e temporários
+*.log
+.docker/
